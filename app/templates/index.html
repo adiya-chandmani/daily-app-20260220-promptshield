@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PromptShield</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>PromptShield</h1>
+        <p class="subtitle">
+          Analyze prompts for oversharing (built around the viral “AI caricature / everything you know about me”
+          trend) and generate a safer version.
+        </p>
+      </header>
+
+      <section class="card">
+        <form method="post" action="/analyze">
+          <label for="prompt"><strong>Paste your prompt</strong></label>
+          <textarea id="prompt" name="prompt" rows="7" placeholder="e.g. Create a caricature of me and my job based on everything you know about me">{{ prompt }}</textarea>
+
+          <div class="grid">
+            <div>
+              <label for="name">Name (optional)</label>
+              <input id="name" name="name" value="{{ (minimal.name if minimal else '') }}" />
+            </div>
+            <div>
+              <label for="role">Role (optional)</label>
+              <input id="role" name="role" value="{{ (minimal.role if minimal else '') }}" placeholder="e.g. product manager" />
+            </div>
+            <div>
+              <label for="vibe">Vibe</label>
+              <input id="vibe" name="vibe" value="{{ (minimal.vibe if minimal else '') }}" placeholder="e.g. playful" />
+            </div>
+            <div>
+              <label for="style">Style</label>
+              <input id="style" name="style" value="{{ (minimal.style if minimal else '') }}" placeholder="e.g. colorful cartoon" />
+            </div>
+          </div>
+
+          <button type="submit">Analyze</button>
+        </form>
+      </section>
+
+      {% if analysis %}
+      <section class="card">
+        <h2>Risk</h2>
+        <div class="risk">
+          <div class="riskScore">{{ analysis.risk_score }}/10</div>
+          <div>
+            <div class="riskSummary">{{ analysis.summary }}</div>
+            <div class="muted">Heuristic scan (regex + intent). No network calls.</div>
+          </div>
+        </div>
+
+        <h3>Findings</h3>
+        {% if analysis.findings|length == 0 %}
+          <p class="muted">No obvious sensitive patterns detected.</p>
+        {% else %}
+          <ul>
+          {% for f in analysis.findings %}
+            <li><strong>{{ f.category }}</strong> — {{ f.label }} <span class="mono">{{ f.evidence }}</span></li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+
+        <h3>Redacted prompt</h3>
+        <pre class="pre">{{ redacted }}</pre>
+
+        <h3>Safe caricature prompt template</h3>
+        <pre class="pre">{{ safe_prompt }}</pre>
+      </section>
+      {% endif %}
+
+      <footer>
+        <p class="muted">Tip: avoid prompts that ask the model to use “everything you know about me”.</p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; background: #0b1020; color: #e7eaf3; margin: 0; }
+.container { max-width: 900px; margin: 0 auto; padding: 32px 16px; }
+.card { background: #121a33; border: 1px solid #24305f; border-radius: 12px; padding: 18px; margin: 16px 0; }
+.subtitle { color: #b8c1ec; }
+label { display:block; margin: 10px 0 6px; }
+textarea, input { width: 100%; box-sizing: border-box; background: #0b1020; color: #e7eaf3; border: 1px solid #24305f; border-radius: 10px; padding: 10px; }
+button { margin-top: 12px; background: #3a86ff; border: none; color: white; border-radius: 10px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+button:hover { opacity: 0.9; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+.pre { background: #0b1020; border: 1px solid #24305f; border-radius: 12px; padding: 12px; overflow-x: auto; }
+.muted { color: #b8c1ec; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+.risk { display: flex; gap: 12px; align-items: center; }
+.riskScore { font-size: 28px; font-weight: 800; background: #24305f; padding: 6px 12px; border-radius: 12px; }
+.riskSummary { font-size: 18px; font-weight: 700; }
